@@ -1,0 +1,161 @@
+{
+  "version": 4,
+  "build": "20261123-a7t",
+  "game": {
+    "name": "NOVA",
+    "full": "Nightfall Over Vertical Avenues",
+    "acronym": [
+      "Nightfall",
+      "Over",
+      "Vertical",
+      "Avenues"
+    ],
+    "modes": 1,
+    "entry": "./play/swing/index.html"
+  },
+  "streaming": {
+    "chunkSize": 200,
+    "grid": "integer-cell incremental window",
+    "maxConcurrent": 6,
+    "lodRadii": {
+      "h0": 180,
+      "h1": 420
+    },
+    "lodLevels": 3,
+    "geometryPool": "LRU byte budget, zero rebake"
+  },
+  "relief": {
+    "note": "单张 RGBA8 打包图(法线XY/AO/高度) + 三级着色",
+    "levels": {
+      "0": {
+        "name": "near",
+        "extraSamples": 3,
+        "maxSide": 512,
+        "normalBoost": 1.55,
+        "rim": 0.3
+      },
+      "1": {
+        "name": "mid",
+        "extraSamples": 1,
+        "maxSide": 256,
+        "normalBoost": 1.28,
+        "rim": 0.22
+      },
+      "2": {
+        "name": "far",
+        "extraSamples": 0,
+        "maxSide": 128,
+        "normalBoost": 1.0,
+        "rim": 0.1
+      }
+    },
+    "radii": {
+      "h0": 180,
+      "h1": 420,
+      "unit": "m"
+    },
+    "simplify": {
+      "strategy": "keep largest K = round(triangles * ratio), tie-break by index",
+      "ratios": {
+        "L1": 0.55,
+        "L2": 0.22
+      }
+    },
+    "mobileHardCapLevel": 1,
+    "watchdog": {
+      "lowFpsRatio": 0.72,
+      "highFpsRatio": 0.9,
+      "intervalMs": 5000
+    }
+  },
+  "nova": {
+    "note": "自研移动端光影管线：零 EffectComposer / 零 UnrealBloomPass / 零 CPU 读回",
+    "tiers": {
+      "0": {
+        "name": "halo",
+        "renderScale": 1.0,
+        "bloomScale": 0.25,
+        "blurIter": 3,
+        "fxaa": true,
+        "ao": true,
+        "autoExposure": true,
+        "depthFx": true,
+        "extraSamples": 12,
+        "targetFps": 60
+      },
+      "1": {
+        "name": "drift",
+        "renderScale": 0.9,
+        "bloomScale": 0.25,
+        "blurIter": 2,
+        "fxaa": true,
+        "ao": true,
+        "autoExposure": true,
+        "depthFx": true,
+        "extraSamples": 12,
+        "targetFps": 60
+      },
+      "2": {
+        "name": "ember",
+        "renderScale": 0.75,
+        "bloomScale": 0.2,
+        "blurIter": 1,
+        "fxaa": false,
+        "ao": false,
+        "autoExposure": false,
+        "depthFx": false,
+        "extraSamples": 4,
+        "targetFps": 30
+      }
+    },
+    "adr": {
+      "steps": [
+        1.0,
+        0.92,
+        0.84,
+        0.76,
+        0.68,
+        0.6
+      ],
+      "cooldownMs": 900,
+      "lowStreak": 2,
+      "highStreak": 4,
+      "note": "按实测帧时中位值调 RT 尺寸，带滞回"
+    },
+    "passes": [
+      "scene+depth",
+      "lum 1x1 EMA",
+      "bright 1/4",
+      "ao 1/4",
+      "kawase blur 1/4",
+      "composite"
+    ],
+    "composite": [
+      "exposure",
+      "contact shadow",
+      "depth rim",
+      "atmosphere",
+      "bloom",
+      "ACES",
+      "vignette",
+      "chroma",
+      "FXAA",
+      "sRGB",
+      "dither"
+    ]
+  },
+  "budget": {
+    "maxDrawCalls": 120,
+    "vramBudgetMB": 384
+  },
+  "hifi": {
+    "manifest": "./assets_hifi/manifest.json",
+    "root": "play/swing/assets_hifi/",
+    "transcoderPath": "./vendor/basis/",
+    "dracoPath": "./vendor/draco/"
+  },
+  "source": {
+    "cc0Packs": "./assets/source/packs/",
+    "hdri": "./assets/source/hdri/hdri_night_1k.hdr"
+  }
+}
