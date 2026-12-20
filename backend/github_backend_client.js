@@ -177,11 +177,22 @@ const backend = {
     });
   },
   async leaderboard(limit = 20) {
-    try {
-      const r = await fetch(`${RAW}/${cfg().repo}/main/data/leaderboard.json?t=${Date.now()}`);
-      const j = JSON.parse(await r.text());
-      return { ok: true, rows: (j.rows || []).slice(0, limit) };
-    } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
+    const issues = await api(`/repos/${cfg().repo}/issues?state=all&labels=${LABEL.score}&per_page=100&sort=created&direction=desc`);
+    if (!issues.ok) return issues;
+    const list = Array.isArray(issues.data) ? issues.data : [];
+    const best = new Map();
+    for (const it of list) {
+      let b = {}; try { b = JSON.parse(it.body || '{}'); } catch (_) {}
+      const id = String(b.playerId || b.user || '');
+      if (!id) continue;
+      const s = Number(b.score) || 0;
+      if (!best.has(id) || s > best.get(id).score) best.set(id, { playerId: id, user: b.user || null, score: s, level: b.level || '', ts: b.ts || 0 });
+    }
+    return { ok: true, rows: [...best.values()].sort((a,b)=>b.score-a.score).slice(0, limit) };
+  },
+  async authDashboard() {
+    const [users, logins, logs] = await Promise.all([this.users(), this.loginRecords(100), this.logs(100)]);
+    return { ok: true, updatedAt: Date.now(), users: users.users || [], loginRecords: logins.rows || [], systemLogs: logs.rows || [] };
   },
 };
 export default backend;
