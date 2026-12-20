@@ -1,32 +1,31 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><title>NOVA · 玩家入口</title><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<head><meta charset="utf-8"><title>NOVA · 玩家登录</title><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;background:#070910;color:#dff;font:14px ui-monospace,monospace">
 <div style="max-width:760px;margin:40px auto;padding:20px;border:1px solid #245;border-radius:12px">
 <h1 style="color:#5ff">NOVA · 迈阿密城市漫游</h1>
-<p>直接玩：本地存档 + 公开排行榜。<br>
-可选登录：用你自己的 GitHub 令牌提交分数和云存档（令牌只存你浏览器本地，项目代码里没有）。</p>
+<p>玩家只需昵称和密码。存档与排行榜由后端自动处理。</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-<input id="tk" type="password" placeholder="你的 GitHub PAT（可选，仅存本机）" style="flex:1;min-width:240px;padding:8px;background:#111a26;color:#dff;border:1px solid #245">
-<input id="rp" value="Awreffyt/nova-data" style="width:200px;padding:8px;background:#111a26;color:#dff;border:1px solid #245">
-<button id="sv">保存并进入</button><button id="guest">游客进入</button>
+<input id="u" placeholder="昵称" style="padding:8px;width:200px">
+<input id="p" type="password" placeholder="密码" style="padding:8px;width:200px">
+<button id="l">登录</button><button id="r">注册</button><button id="g">游客进入</button>
 </div>
 <div id="msg" style="color:#fa6;min-height:20px"></div>
-<p>令牌权限：Fine-grained PAT → 仅 `Awreffyt/nova-data` 仓 Issues 读写即可。</p>
 </div>
 <script>
 const $=s=>document.querySelector(s);
-$('#tk').value=localStorage.getItem('nova_github_token')||'';
-$('#rp').value=localStorage.getItem('nova_repo')||'Awreffyt/nova-data';
-$('#sv').onclick=()=>{
- localStorage.setItem('nova_github_token',$('#tk').value.trim());
- localStorage.setItem('nova_repo',$('#rp').value.trim());
- location.href='./play/swing/index.html';
+const msg=t=>$('#msg').textContent=t;
+$('#g').onclick=()=>{localStorage.removeItem('nova_session');location.href='./play/swing/index.html';};
+$('#l').onclick=async()=>{
+ const m=await import('./backend/github_backend_client.js');
+ const r=await m.default.login($('#u').value,$('#p').value);
+ msg(r.ok?'登录成功':(r.error||'失败'));
+ if(r.ok)location.href='./play/swing/index.html';
 };
-$('#guest').onclick=()=>{
- localStorage.removeItem('nova_github_token');
- localStorage.setItem('nova_repo','Awreffyt/nova-data');
- location.href='./play/swing/index.html';
+$('#r').onclick=async()=>{
+ const m=await import('./backend/github_backend_client.js');
+ const r=await m.default.register($('#u').value,$('#p').value);
+ msg(r.ok?'注册成功，请登录':(r.error||'失败'));
 };
 </script>
 </body></html>
