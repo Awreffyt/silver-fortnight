@@ -1,0 +1,83 @@
+{
+ "files": [
+  {
+   "file": "urban_source/20c255c9-eb20-4e5c-a809-a90f7904f11a.txt.txt",
+   "bytes": 17413,
+   "sha256": "2bc0c83e7446030d140cdfb8b3a9cfaed038a1692396e0124b786c411aa93af7",
+   "origin": "_library_raw/pages/20c255c9-eb20-4e5c-a809-a90f7904f11a.txt.txt"
+  },
+  {
+   "file": "urban_source/44a1997f-98e3-452c-8e09-91f1abe78277.txt.txt",
+   "bytes": 994496,
+   "sha256": "eaa025679aa3b73678bf5a82e895058a5ee3238b39888d6ed7d7bb4ffc293f90",
+   "origin": "_library_raw/pages/44a1997f-98e3-452c-8e09-91f1abe78277.txt.txt"
+  },
+  {
+   "file": "urban_source/45c43dd4-218c-4efb-87a6-76b44a136267.txt.txt",
+   "bytes": 17675,
+   "sha256": "934b7aad34f4e4ae42645cf0006d99845c3595cda325e4fe071ab83b0f1bfe36",
+   "origin": "_library_raw/pages/45c43dd4-218c-4efb-87a6-76b44a136267.txt.txt"
+  },
+  {
+   "file": "urban_source/486f13e6-25d1-416b-b1ea-4f916d3a741e.txt.txt",
+   "bytes": 16439,
+   "sha256": "0e46503fa182237b8759d37754f641581f94eeadecbda0c3a889290d9bd01d8f",
+   "origin": "_library_raw/pages/486f13e6-25d1-416b-b1ea-4f916d3a741e.txt.txt"
+  },
+  {
+   "file": "urban_source/48e39503-aed5-42d6-a117-5102d9704fac.txt.txt",
+   "bytes": 6991,
+   "sha256": "7201cf3b3b71f98e194230406a3a81ecb3d05b5890bd028fef10479a0c0f000f",
+   "origin": "_library_raw/pages/48e39503-aed5-42d6-a117-5102d9704fac.txt.txt"
+  },
+  {
+   "file": "urban_source/5230cfec-383e-4a6c-867b-b3ec8333633a.txt.txt",
+   "bytes": 6233,
+   "sha256": "e407f8648b823a00761c027ff96ab9298e9d00559e3a5ea99e1d48833cba42ef",
+   "origin": "_library_raw/pages/5230cfec-383e-4a6c-867b-b3ec8333633a.txt.txt"
+  },
+  {
+   "file": "urban_source/59c0abdc-2aea-4c4d-bf1a-7e0ae9fe8cfc.txt.txt",
+   "bytes": 994532,
+   "sha256": "ffd096a0d831bf04fa490171a30b09dffbe99b4343fd06c3ba67d337932f2f30",
+   "origin": "_library_raw/pages/59c0abdc-2aea-4c4d-bf1a-7e0ae9fe8cfc.txt.txt"
+  },
+  {
+   "file": "urban_source/b87e6e96-30d9-4962-8ae7-a8d7896e2b0c.txt.txt",
+   "bytes": 23752,
+   "sha256": "d0eeff243b2dc66a02dbf2b2461b625596e86cd29daacb6030948947da1f72d9",
+   "origin": "_library_raw/pages/b87e6e96-30d9-4962-8ae7-a8d7896e2b0c.txt.txt"
+  },
+  {
+   "file": "urban_source/c1b3b059-10f9-4629-ba10-7a740e9fc51e.txt.txt",
+   "bytes": 610666,
+   "sha256": "94a40e1f788dcb326bd07af466b4e70825b196a3330861cc64eaf9fb67a49c3a",
+   "origin": "_library_raw/pages/c1b3b059-10f9-4629-ba10-7a740e9fc51e.txt.txt"
+  },
+  {
+   "file": "urban_source/c9214141-8862-47d9-a059-c6bebc535572.txt.txt",
+   "bytes": 17057,
+   "sha256": "d39ca27800a238c46459d28ba5dbc43706e831e7bae7431e9339cf4aaba5226c",
+   "origin": "_library_raw/pages/c9214141-8862-47d9-a059-c6bebc535572.txt.txt"
+  },
+  {
+   "file": "urban_source/e5772d16-1ecc-4787-bb6a-4383bd9bc99c.txt.txt",
+   "bytes": 1988225,
+   "sha256": "73d7d8da7d8ee400d26dfca3baace9192184eaaf2fba7d0e8dd7a559721b878d",
+   "origin": "_library_raw/pages/e5772d16-1ecc-4787-bb6a-4383bd9bc99c.txt.txt"
+  },
+  {
+   "file": "urban_source/f276c0d2-7b4c-4b01-a008-2cc448c9ed2b.txt.txt",
+   "bytes": 5964784,
+   "sha256": "2575137f37f0e94be52f8abadc3ffdb615bb7ddc0960be0f74bef494edc186c4",
+   "origin": "_library_raw/pages/f276c0d2-7b4c-4b01-a008-2cc448c9ed2b.txt.txt"
+  },
+  {
+   "file": "urban_source/pages_five_layers.txt",
+   "bytes": 3174,
+   "sha256": "827fe0853d74d882863554f9edb74a2353879d94584223337dec7c41eb9659a2",
+   "origin": "_library_raw/pages_five_layers.txt"
+  }
+ ],
+ "totalBytes": 10661437
+}
