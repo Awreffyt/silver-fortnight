@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>NOVA — Nightfall Over Vertical Avenues</title>
+<link rel="stylesheet" href="../../shared/theme.css">
+<script type="importmap">
+{"imports":{"three":"../../vendor/three/three.module.js","three/addons/":"../../vendor/three/addons/"}}
+</script>
+</head>
+<body style="margin:0;background:#070910;overflow:hidden">
+<style>
+#app{position:fixed;inset:0;z-index:0}
+#loader{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#070910;color:#cfe;font:14px ui-monospace,monospace}
+#loader.off{opacity:0;pointer-events:none}
+#menu{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#menu.gone{display:none}
+#pause{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);color:#fff;font:24px monospace}
+#pause.show{display:flex}
+#fade{position:fixed;inset:0;z-index:60;background:#000;opacity:0;pointer-events:none}
+#msg{position:fixed;left:18px;top:18px;z-index:80;color:#fff;opacity:0;font:14px monospace;pointer-events:none}
+#stats,#fps{position:fixed;z-index:85;color:#8ff;font:11px monospace;pointer-events:none}
+#stats{left:16px;bottom:12px}#fps{right:16px;top:12px}
+.m-card{display:none}
+</style>
+<div id="app"></div>
+<div id="loader"><div><div id="loadMsg">LOADING…</div><div style="width:320px;height:6px;background:#123;margin-top:10px"><div id="barFill" style="height:100%;width:0%;background:#3ff"></div></div><div id="loadPct">0%</div></div></div>
+<div id="menu"><button id="enterBtn" style="pointer-events:auto;padding:12px 24px;font:16px monospace;background:#1a3;color:#fff;border:0">ENTER GAME</button></div>
+<div id="pause">PAUSED</div><div id="fade"></div><div id="msg"></div><div id="stats"></div><div id="fps"></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
