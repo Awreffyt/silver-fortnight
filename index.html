@@ -1,31 +1,32 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><title>NOVA Backend Console</title><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<head><meta charset="utf-8"><title>NOVA · 玩家入口</title><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;background:#070910;color:#dff;font:14px ui-monospace,monospace">
-<div style="max-width:900px;margin:40px auto;padding:20px;border:1px solid #245;border-radius:12px">
-<h1 style="color:#5ff">NOVA · GitHub Backend Console</h1>
-<p>固定端点：<code>api.github.com</code> ｜ 数据库：本仓库 Issues ｜ 页面：<code>awreffyt.github.io/silver-fortnight</code></p>
+<div style="max-width:760px;margin:40px auto;padding:20px;border:1px solid #245;border-radius:12px">
+<h1 style="color:#5ff">NOVA · 迈阿密城市漫游</h1>
+<p>直接玩：本地存档 + 公开排行榜。<br>
+可选登录：用你自己的 GitHub 令牌提交分数和云存档（令牌只存你浏览器本地，项目代码里没有）。</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-<input id="tk" type="password" placeholder="GitHub PAT（仅存本机）" style="flex:1;min-width:220px;padding:8px;background:#111a26;color:#dff;border:1px solid #245">
-<input id="rp" placeholder="owner/repo" value="Awreffyt/silver-fortnight" style="flex:1;min-width:220px;padding:8px;background:#111a26;color:#dff;border:1px solid #245">
-<button id="sv">保存配置</button>
+<input id="tk" type="password" placeholder="你的 GitHub PAT（可选，仅存本机）" style="flex:1;min-width:240px;padding:8px;background:#111a26;color:#dff;border:1px solid #245">
+<input id="rp" value="Awreffyt/nova-data" style="width:200px;padding:8px;background:#111a26;color:#dff;border:1px solid #245">
+<button id="sv">保存并进入</button><button id="guest">游客进入</button>
 </div>
-<div id="auth" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"></div>
 <div id="msg" style="color:#fa6;min-height:20px"></div>
-<pre id="out" style="background:#0b1018;padding:12px;border-radius:8px;min-height:280px;overflow:auto"></pre>
+<p>令牌权限：Fine-grained PAT → 仅 `Awreffyt/nova-data` 仓 Issues 读写即可。</p>
 </div>
-<script type="module">
-import backend from './backend/github_backend_client.js';
+<script>
 const $=s=>document.querySelector(s);
-const msg=t=>$('#msg').textContent=t;
 $('#tk').value=localStorage.getItem('nova_github_token')||'';
-$('#rp').value=localStorage.getItem('nova_repo')||'Awreffyt/silver-fortnight';
-$('#sv').onclick=()=>{localStorage.setItem('nova_github_token',$('#tk').value.trim());localStorage.setItem('nova_repo',$('#rp').value.trim());backend.reload();msg('配置已保存到本机浏览器');};
-$('#auth').innerHTML='<input id="u" placeholder="用户名" style="padding:8px;width:160px"><input id="p" type="password" placeholder="密码" style="padding:8px;width:160px"><button id="l">登录</button><button id="r">注册</button><button id="d">查看数据</button><button id="lb">排行榜</button>';
-$('#l').onclick=async()=>{const x=await backend.login($('#u').value,$('#p').value);msg(x.ok?'登录成功 '+x.user.username:(x.error||'失败'));};
-$('#r').onclick=async()=>{const x=await backend.register($('#u').value,$('#p').value);msg(x.ok?'注册成功':(x.error||'失败'));};
-$('#d').onclick=async()=>{const x=await backend.authDashboard();$('#out').textContent=JSON.stringify(x,null,2);};
-$('#lb').onclick=async()=>{const x=await backend.leaderboard();$('#out').textContent=JSON.stringify(x,null,2);};
-$('#out').textContent=JSON.stringify({health:await backend.health(),currentUser:backend.currentUser()},null,2);
+$('#rp').value=localStorage.getItem('nova_repo')||'Awreffyt/nova-data';
+$('#sv').onclick=()=>{
+ localStorage.setItem('nova_github_token',$('#tk').value.trim());
+ localStorage.setItem('nova_repo',$('#rp').value.trim());
+ location.href='./play/swing/index.html';
+};
+$('#guest').onclick=()=>{
+ localStorage.removeItem('nova_github_token');
+ localStorage.setItem('nova_repo','Awreffyt/nova-data');
+ location.href='./play/swing/index.html';
+};
 </script>
 </body></html>
